@@ -1,0 +1,67 @@
+﻿@using ClothingMVC.Models
+@model IEnumerable<Clothing>
+@{
+    int count = 1;
+}
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Inverse table</h4>
+                <a type="button" class="btn btn-primary" asp-action="Create" asp-controller="Clothing">Create</a>
+                <div class="table-responsive pt-3">
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>
+                              Count
+                                </th>
+                                <th>
+                                    Title
+                                </th>
+                                <th>
+                                   Price
+                                </th>
+                                <th>
+                                  Description
+                                </th>
+                                <th>
+                                  Image
+                                </th>
+                                <th>Settings
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var product in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @count
+                                    </td>
+                                    <td>
+                                        @product.Title
+                                    </td>
+                                    <td>
+                                        @product.Price
+                                    </td>
+                                    <td>
+                                        @product.Description
+                                    </td>
+                                    <td>
+                                        <a href="#"><img src="~/assets/images/@product.ImageUrel" alt=""></a>
+                                    </td>
+                                    <td>
+                                        <a type="button" class="btn btn-danger" asp-action="Delete" asp-controller="Clothing" asp-route-id="@product.Id">Delete</a>
+                                        <a type="button" class="btn btn-warning" asp-action="Update" asp-controller="Clothing" asp-route-id="@product.Id">Update</a>
+                                    </td>
+                                </tr>
+                            }
+                           
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

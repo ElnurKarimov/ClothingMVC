@@ -1,0 +1,35 @@
+﻿@using ClothingMVC.Areas.AdminPanel.ViewModel
+@model ProductVM
+<div class="row">
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Update form</h4>
+                <form class="forms-sample" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label asp-for="title">Title</label>
+                        <input asp-for="title" class="form-control" placeholder="Title">
+                        <span class="text-danger" asp-validation-for="title"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="price">Price</label>
+                        <input asp-for="price" class="form-control" placeholder="Price">
+                        <span class="text-danger" asp-validation-for="price"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="description">Description</label>
+                        <input asp-for="description" class="form-control" placeholder="Description">
+                        <span class="text-danger" asp-validation-for="description"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="imageFile">Image</label>
+                        <input type="file" asp-for="imageFile" class="form-control" placeholder="Image">
+                        <span class="text-danger" asp-validation-for="imageFile"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                    <button class="btn btn-light" asp-action="Index" asp-controller="Clothing">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
